@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dr. Demo Dental Care — Your Best Smile Starts Here</title>
+<meta name="description" content="Dr. Demo Dental Care — Teeth Cleaning, Dental Implants, Root Canal, Invisalign, Teeth Whitening. Same-day appointments available.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --teal-900:#143E3B;
+    --teal-700:#1A4D4A;
+    --teal-600:#1F5C58;
+    --ivory:#FBF8F3;
+    --mint:#E8F3F0;
+    --gold:#D89B5C;
+    --gold-dark:#C2823F;
+    --charcoal:#2B2B2B;
+    --gray:#6B6B68;
+    --line:#E1DCD0;
+    --radius:14px;
+    --max:1180px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Inter',sans-serif;
+    color:var(--charcoal);
+    background:var(--ivory);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,h4{font-family:'Fraunces',serif;font-weight:600;line-height:1.15;color:var(--teal-900);}
+  a{text-decoration:none;color:inherit;}
+  img{max-width:100%;display:block;}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px;}
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.12em;
+    font-size:.78rem;
+    font-weight:600;
+    color:var(--gold-dark);
+  }
+  :focus-visible{outline:3px solid var(--gold-dark);outline-offset:2px;}
+
+  /* Buttons */
+  .btn{
+    display:inline-flex;align-items:center;justify-content:center;gap:8px;
+    padding:14px 28px;
+    border-radius:999px;
+    font-weight:600;
+    font-size:.98rem;
+    border:2px solid transparent;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .2s ease;
+    white-space:nowrap;
+  }
+  .btn-primary{background:var(--gold);color:#fff;}
+  .btn-primary:hover{background:var(--gold-dark);transform:translateY(-2px);box-shadow:0 8px 20px rgba(216,155,92,.35);}
+  .btn-outline{background:transparent;border-color:var(--ivory);color:var(--ivory);}
+  .btn-outline:hover{background:var(--ivory);color:var(--teal-900);transform:translateY(-2px);}
+  .btn-dark{background:var(--teal-700);color:#fff;}
+  .btn-dark:hover{background:var(--teal-900);transform:translateY(-2px);}
+  .btn-sm{padding:10px 20px;font-size:.88rem;}
+
+  /* Header */
+  header{
+    position:sticky;top:0;z-index:50;
+    background:rgba(251,248,243,.92);
+    backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:16px 24px;}
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand-mark{
+    width:42px;height:42px;border-radius:50%;
+    background:var(--teal-700);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;font-weight:600;font-size:1.1rem;
+    flex-shrink:0;
+  }
+  .brand-text{display:flex;flex-direction:column;line-height:1.1;}
+  .brand-text strong{font-family:'Fraunces',serif;font-size:1.15rem;color:var(--teal-900);}
+  .brand-text span{font-size:.72rem;color:var(--gray);letter-spacing:.04em;}
+  .nav-links{display:flex;gap:32px;align-items:center;}
+  .nav-links a{font-size:.95rem;font-weight:500;color:var(--teal-900);}
+  .nav-cta{display:flex;align-items:center;gap:16px;}
+  .nav-phone{display:flex;align-items:center;gap:8px;font-weight:600;color:var(--teal-900);font-size:.95rem;}
+  .nav-phone svg{flex-shrink:0;}
+  .menu-toggle{display:none;background:none;border:none;cursor:pointer;padding:8px;}
+
+  @media (max-width:880px){
+    .nav-links{display:none;}
+    .nav-phone span{display:none;}
+    .menu-toggle{display:block;}
+  }
+
+  /* Hero */
+  .hero{
+    background:linear-gradient(160deg,var(--teal-900) 0%,var(--teal-700) 55%,var(--teal-600) 100%);
+    color:var(--ivory);
+    position:relative;
+    overflow:hidden;
+    padding:64px 0 90px;
+  }
+  .hero::before{
+    content:"";
+    position:absolute;
+    right:-120px;top:-120px;
+    width:480px;height:480px;
+    border-radius:50%;
+    background:radial-gradient(circle, rgba(216,155,92,.18), transparent 70%);
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.1fr .9fr;
+    gap:56px;
+    align-items:center;
+    position:relative;
+    z-index:1;
+  }
+  .hero-eyebrow{
+    display:inline-flex;align-items:center;gap:8px;
+    background:rgba(255,255,255,.1);
+    border:1px solid rgba(255,255,255,.2);
+    padding:8px 16px;border-radius:999px;
+    font-size:.82rem;font-weight:600;letter-spacing:.04em;
+    margin-bottom:24px;
+  }
+  .hero-eyebrow .dot{width:8px;height:8px;border-radius:50%;background:#7CD9A5;flex-shrink:0;}
+  .hero h1{
+    font-size:clamp(2.4rem,4.2vw,3.6rem);
+    color:#fff;
+    margin-bottom:18px;
+  }
+  .hero h1 em{font-style:italic;color:var(--gold);font-weight:500;}
+  .hero-sub{
+    font-size:1.15rem;
+    color:rgba(251,248,243,.85);
+    max-width:480px;
+    margin-bottom:36px;
+  }
+  .hero-actions{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:40px;}
+  .hero-trust{display:flex;gap:28px;flex-wrap:wrap;}
+  .hero-trust div{display:flex;flex-direction:column;}
+  .hero-trust strong{font-family:'Fraunces',serif;font-size:1.6rem;color:#fff;}
+  .hero-trust span{font-size:.82rem;color:rgba(251,248,243,.7);}
+
+  .hero-photo-card{
+    background:var(--ivory);
+    border-radius:24px;
+    padding:18px;
+    box-shadow:0 30px 60px rgba(0,0,0,.3);
+    transform:rotate(1.5deg);
+  }
+  .hero-photo{
+    width:100%;
+    aspect-ratio:4/5;
+    border-radius:18px;
+    background:linear-gradient(150deg,#CFE6E1,#9FC9C0);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-photo .initials{
+    font-family:'Fraunces',serif;
+    font-size:5.5rem;
+    color:var(--teal-900);
+    opacity:.5;
+  }
+  .hero-photo-tag{
+    position:absolute;bottom:14px;left:14px;right:14px;
+    background:rgba(20,62,59,.88);
+    color:#fff;
+    border-radius:12px;
+    padding:12px 16px;
+    font-size:.85rem;
+  }
+  .hero-photo-tag strong{display:block;font-family:'Fraunces',serif;font-size:1.05rem;}
+
+  @media (max-width:900px){
+    .hero-grid{grid-template-columns:1fr;}
+    .hero-photo-card{max-width:340px;margin:0 auto;}
+  }
+
+  /* Section basics */
+  section{padding:90px 0;}
+  .section-head{max-width:640px;margin:0 auto 56px;text-align:center;}
+  .section-head .eyebrow{display:block;margin-bottom:10px;}
+  .section-head h2{font-size:clamp(1.8rem,3vw,2.4rem);}
+  .section-head p{color:var(--gray);margin-top:14px;font-size:1.05rem;}
+  .alt{background:var(--mint);}
+
+  /* Services */
+  .service-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+  }
+  .service-card{
+    background:#fff;
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:30px 22px;
+    text-align:left;
+    transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  }
+  .service-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 18px 34px rgba(20,62,59,.12);
+    border-color:transparent;
+  }
+  .service-icon{
+    width:50px;height:50px;
+    border-radius:12px;
+    background:var(--mint);
+    display:flex;align-items:center;justify-content:center;
+    margin-bottom:20px;
+    color:var(--teal-700);
+  }
+  .service-card h3{font-size:1.15rem;margin-bottom:8px;}
+  .service-card p{font-size:.92rem;color:var(--gray);}
+
+  @media (max-width:980px){.service-grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:560px){.service-grid{grid-template-columns:1fr;}}
+
+  /* Before / After */
+  .ba-intro{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;margin-bottom:48px;flex-wrap:wrap;}
+  .ba-slider{
+    position:relative;
+    border-radius:20px;
+    overflow:hidden;
+    aspect-ratio:16/8;
+    max-width:760px;
+    margin:0 auto 16px;
+    box-shadow:0 24px 50px rgba(20,62,59,.18);
+    cursor:ew-resize;
+    user-select:none;
+  }
+  .ba-side{
+    position:absolute;top:0;left:0;width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Fraunces',serif;
+  }
+  .ba-before{background:linear-gradient(135deg,#3a3a38,#5b5b57);color:#e9e6df;}
+  .ba-after{background:linear-gradient(135deg,#1A4D4A,#3a8a82);color:#fff;}
+  .ba-after-wrap{position:absolute;top:0;left:0;width:50%;height:100%;overflow:hidden;}
+  .ba-label{
+    position:absolute;
+    top:18px;
+    font-size:.78rem;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    font-weight:700;
+    font-family:'Inter',sans-serif;
+    padding:6px 14px;
+    border-radius:999px;
+    background:rgba(0,0,0,.25);
+  }
+  .ba-before .ba-label,.ba-side.ba-before-label{left:18px;}
+  .label-before{position:absolute;top:18px;left:18px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(0,0,0,.3);color:#fff;z-index:3;}
+  .label-after{position:absolute;top:18px;right:18px;font-size:.78rem;letter-spacing:.1em;text-transform:uppercase;font-weight:700;padding:6px 14px;border-radius:999px;background:rgba(216,155,92,.95);color:#1A4D4A;z-index:3;}
+  .ba-smile{font-size:3.4rem;letter-spacing:.3em;}
+  .ba-handle{
+    position:absolute;top:0;left:50%;
+    width:4px;height:100%;
+    background:#fff;
+    transform:translateX(-2px);
+    z-index:2;
+    box-shadow:0 0 0 1px rgba(0,0,0,.1);
+  }
+  .ba-grip{
+    position:absolute;top:50%;left:50%;
+    width:46px;height:46px;
+    border-radius:50%;
+    background:#fff;
+    transform:translate(-50%,-50%);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 6px 16px rgba(0,0,0,.25);
+    color:var(--teal-700);
+    z-index:3;
+  }
+  .ba-hint{text-align:center;font-size:.88rem;color:var(--gray);}
+  .ba-grid-extra{
+    display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px;
+  }
+  .ba-mini{
+    border-radius:14px;overflow:hidden;aspect-ratio:4/3;
+    background:linear-gradient(135deg,#CFE6E1,#9FC9C0);
+    display:flex;align-items:center;justify-content:center;
+    position:relative;
+  }
+  .ba-mini span{font-family:'Fraunces',serif;color:var(--teal-900);opacity:.55;font-size:1.6rem;}
+  .ba-mini .tag{position:absolute;bottom:10px;left:10px;background:rgba(20,62,59,.85);color:#fff;font-size:.72rem;padding:4px 10px;border-radius:999px;}
+  @media (max-width:760px){.ba-grid-extra{grid-template-columns:1fr;}}
+
+  /* Reviews */
+  .review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  .review-card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;
+  }
+  .stars{color:var(--gold-dark);font-size:1.05rem;margin-bottom:14px;letter-spacing:2px;}
+  .review-card p{font-size:.95rem;color:var(--charcoal);margin-bottom:18px;}
+  .reviewer{display:flex;align-items:center;gap:12px;}
+  .reviewer-avatar{
+    width:38px;height:38px;border-radius:50%;
+    background:var(--teal-700);color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    font-weight:600;font-size:.85rem;flex-shrink:0;
+  }
+  .reviewer strong{display:block;font-size:.9rem;}
+  .reviewer span{font-size:.78rem;color:var(--gray);}
+  .review-source{margin-top:14px;font-size:.75rem;color:var(--gray);display:flex;align-items:center;gap:6px;}
+  @media (max-width:900px){.review-grid{grid-template-columns:1fr;}}
+
+  .rating-banner{
+    display:flex;align-items:center;justify-content:center;gap:14px;
+    margin-top:44px;flex-wrap:wrap;
+  }
+  .rating-banner .big{font-family:'Fraunces',serif;font-size:2.4rem;color:var(--teal-900);}
+
+  /* Meet the dentist */
+  .doctor-grid{
+    display:grid;grid-template-columns:.85fr 1.15fr;gap:56px;align-items:center;
+  }
+  .doctor-photo{
+    border-radius:20px;
+    aspect-ratio:4/5;
+    background:linear-gradient(150deg,#CFE6E1,#9FC9C0);
+    display:flex;align-items:center;justify-content:center;
+    box-shadow:0 24px 50px rgba(20,62,59,.15);
+  }
+  .doctor-photo .initials{font-family:'Fraunces',serif;font-size:5rem;color:var(--teal-900);opacity:.5;}
+  .doctor-creds{display:flex;gap:14px;margin:24px 0;flex-wrap:wrap;}
+  .cred-pill{
+    display:flex;align-items:center;gap:8px;
+    background:var(--mint);color:var(--teal-900);
+    padding:9px 16px;border-radius:999px;font-size:.85rem;font-weight:600;
+  }
+  .doctor-text p{color:var(--gray);margin-bottom:16px;font-size:1.02rem;}
+  .doctor-text h2{margin-bottom:6px;}
+  .doctor-role{color:var(--gold-dark);font-weight:600;margin-bottom:18px;display:block;}
+  @media (max-width:880px){.doctor-grid{grid-template-columns:1fr;}.doctor-photo{max-width:320px;margin:0 auto;}}
+
+  /* Booking */
+  .booking{
+    background:linear-gradient(160deg,var(--teal-900),var(--teal-700));
+    color:var(--ivory);
+    border-radius:28px;
+    padding:64px 48px;
+    text-align:center;
+    position:relative;
+    overflow:hidden;
+  }
+  .booking::before{
+    content:"";position:absolute;left:-100px;bottom:-100px;width:360px;height:360px;border-radius:50%;
+    background:radial-gradient(circle, rgba(216,155,92,.18), transparent 70%);
+  }
+  .booking h2{color:#fff;font-size:clamp(1.8rem,3vw,2.3rem);margin-bottom:14px;position:relative;z-index:1;}
+  .booking p{color:rgba(251,248,243,.8);max-width:520px;margin:0 auto 36px;position:relative;z-index:1;}
+  .booking-actions{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;position:relative;z-index:1;}
+
+  /* Form */
+  .form-card{
+    background:#fff;border:1px solid var(--line);border-radius:20px;
+    padding:36px;max-width:560px;margin:48px auto 0;
+    text-align:left;
+    box-shadow:0 24px 50px rgba(20,62,59,.08);
+  }
+  .form-card h3{margin-bottom:6px;}
+  .form-card .sub{color:var(--gray);font-size:.92rem;margin-bottom:24px;}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+  .form-field{display:flex;flex-direction:column;gap:6px;}
+  .form-field.full{grid-column:1/-1;}
+  .form-field label{font-size:.82rem;font-weight:600;color:var(--teal-900);}
+  .form-field input,.form-field select,.form-field textarea{
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:11px 14px;
+    font-family:'Inter',sans-serif;
+    font-size:.95rem;
+    background:var(--ivory);
+    color:var(--charcoal);
+  }
+  .form-field input:focus,.form-field select:focus,.form-field textarea:focus{
+    outline:none;border-color:var(--gold);background:#fff;
+  }
+  .form-card .btn{width:100%;margin-top:8px;}
+  @media (max-width:560px){.form-row{grid-template-columns:1fr;}}
+
+  /* Location */
+  .location-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:stretch;}
+  .map-frame{border-radius:18px;overflow:hidden;border:1px solid var(--line);min-height:380px;}
+  .map-frame iframe{width:100%;height:100%;min-height:380px;border:0;}
+  .contact-card{
+    background:#fff;border:1px solid var(--line);border-radius:18px;padding:36px;
+    display:flex;flex-direction:column;gap:22px;justify-content:center;
+  }
+  .contact-row{display:flex;gap:16px;align-items:flex-start;}
+  .contact-icon{
+    width:44px;height:44px;border-radius:12px;background:var(--mint);
+    display:flex;align-items:center;justify-content:center;color:var(--teal-700);flex-shrink:0;
+  }
+  .contact-row h4{font-size:1rem;margin-bottom:3px;color:var(--teal-900);}
+  .contact-row p,.contact-row a{font-size:.92rem;color:var(--gray);}
+  .contact-row a:hover{color:var(--teal-700);}
+  .hours-list{display:flex;justify-content:space-between;font-size:.88rem;color:var(--gray);padding:4px 0;border-bottom:1px dashed var(--line);}
+  .hours-list:last-child{border-bottom:none;}
+  @media (max-width:880px){.location-grid{grid-template-columns:1fr;}}
+
+  /* Footer */
+  footer{background:var(--teal-900);color:rgba(251,248,243,.75);padding:48px 0 28px;}
+  .footer-grid{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:32px;margin-bottom:32px;}
+  .footer-brand{display:flex;align-items:center;gap:12px;}
+  .footer-brand .brand-mark{background:var(--gold);color:var(--teal-900);}
+  .footer-brand strong{font-family:'Fraunces',serif;color:#fff;font-size:1.1rem;}
+  .footer-links{display:flex;gap:28px;flex-wrap:wrap;}
+  .footer-links a{font-size:.9rem;}
+  .footer-links a:hover{color:#fff;}
+  .footer-bottom{border-top:1px solid rgba(251,248,243,.12);padding-top:24px;font-size:.82rem;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;}
+
+  /* Sticky mobile call bar */
+  .mobile-bar{
+    display:none;
+    position:fixed;bottom:0;left:0;right:0;z-index:60;
+    background:#fff;border-top:1px solid var(--line);
+    padding:12px 16px;
+    box-shadow:0 -8px 24px rgba(0,0,0,.08);
+    gap:10px;
+  }
+  @media (max-width:760px){
+    .mobile-bar{display:flex;}
+    body{padding-bottom:78px;}
+    .booking{padding:48px 24px;}
+    .form-card{padding:26px;}
+  }
+  .mobile-bar .btn{flex:1;padding:13px 16px;font-size:.88rem;}
+
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .6s ease,transform .6s ease;}
+  .reveal.in{opacity:1;transform:translateY(0);}
+
+  @media (prefers-reduced-motion:reduce){
+    *{transition:none !important;}
+    .reveal{opacity:1;transform:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <div class="brand-mark">DD</div>
+      <div class="brand-text">
+        <strong>Dr. Demo Dental Care</strong>
+        <span>GENTLE • MODERN • TRUSTED</span>
+      </div>
+    </div>
+    <nav class="nav-links">
+      <a href="#services">Services</a>
+      <a href="#results">Results</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#doctor">Meet the Dentist</a>
+      <a href="#location">Location</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="nav-phone" href="tel:+919009570770">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+        <span>+91 90095 70770</span>
+      </a>
+      <a href="#booking" class="btn btn-dark btn-sm">Book Appointment</a>
+    </div>
+    <button class="menu-toggle" aria-label="Menu">
+      <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#143E3B" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="wrap hero-grid">
+    <div class="reveal in">
+      <div class="hero-eyebrow"><span class="dot"></span> Same-Day Appointments Available</div>
+      <h1>Get Your Best Smile <em>Today</em></h1>
+      <p class="hero-sub">Dr. Demo Dental Care brings gentle, modern dentistry to every visit — from routine cleanings to complete smile makeovers, in a calm and welcoming clinic.</p>
+      <div class="hero-actions">
+        <a href="#booking" class="btn btn-primary">Book Appointment</a>
+        <a href="tel:+919009570770" class="btn btn-outline">Call Now — 90095 70770</a>
+      </div>
+      <div class="hero-trust">
+        <div><strong>4.9★</strong><span>Google Rating</span></div>
+        <div><strong>12+</strong><span>Years Experience</span></div>
+        <div><strong>5,000+</strong><span>Smiles Treated</span></div>
+      </div>
+    </div>
+    <div class="reveal in">
+      <div class="hero-photo-card">
+        <div class="hero-photo">
+          <span class="initials">DD</span>
+          <div class="hero-photo-tag">
+            <strong>Dr. Demo</strong>
+            BDS, MDS — Lead Dentist
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">What We Treat</span>
+      <h2>Complete Dental Care, Under One Roof</h2>
+      <p>From everyday checkups to advanced procedures, every treatment is done with care, precision, and the latest techniques.</p>
+    </div>
+    <div class="service-grid">
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2c-3 0-5 2-5 5 0 2 1 3 1 5 0 3-1 4-1 6 0 1.5 1 3 2.5 3 1.5 0 1.5-2 2.5-2s1 2 2.5 2c1.5 0 2.5-1.5 2.5-3 0-2-1-3-1-6 0-2 1-3 1-5 0-3-2-5-5-5z"/></svg>
+        </div>
+        <h3>Teeth Cleaning</h3>
+        <p>Professional cleaning to remove plaque and tartar, leaving your smile fresh and healthy.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3v6m0 0c-2 0-3 1.5-3 4s1 7 3 7 3-4.5 3-7-1-4-3-4z"/><circle cx="12" cy="3" r="1.5" fill="currentColor" stroke="none"/></svg>
+        </div>
+        <h3>Dental Implants</h3>
+        <p>Permanent, natural-looking replacements for missing teeth that look and feel real.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 2v20M7 7h10M7 12h10M7 17h10"/></svg>
+        </div>
+        <h3>Root Canal</h3>
+        <p>Pain-free root canal therapy to save infected teeth and stop discomfort for good.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="8" width="16" height="9" rx="4"/><path d="M8 8V6a4 4 0 0 1 8 0v2"/></svg>
+        </div>
+        <h3>Invisalign</h3>
+        <p>Clear, comfortable aligners that straighten teeth discreetly — no metal brackets.</p>
+      </div>
+      <div class="service-card reveal">
+        <div class="service-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M5 3v4M3 5h4M19 3v4M17 5h4M12 12l2 2 4-4M5 20l3-7 4 9-2-6-5 4z"/></svg>
+        </div>
+        <h3>Teeth Whitening</h3>
+        <p>Brighten your smile by several shades in a single visit with safe, in-clinic whitening.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BEFORE / AFTER -->
+<section id="results" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Real Patients, Real Results</span>
+      <h2>See the Transformation</h2>
+      <p>Drag the slider to compare. Every result below reflects an actual treatment plan completed at our clinic.</p>
+    </div>
+
+    <div class="ba-slider reveal" id="baSlider">
+      <span class="label-before">Before</span>
+      <span class="label-after">After</span>
+      <div class="ba-side ba-before">
+        <span class="ba-smile" style="opacity:.5; letter-spacing:.1em;">▫ ▫ ▫ ▫ ▫</span>
+      </div>
+      <div class="ba-after-wrap" id="baAfterWrap">
+        <div class="ba-side ba-after">
+          <span class="ba-smile">◡ ◡ ◡ ◡ ◡</span>
+        </div>
+      </div>
+      <div class="ba-handle" id="baHandle">
+        <div class="ba-grip">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 9l-4 3 4 3M16 9l4 3-4 3"/></svg>
+        </div>
+      </div>
+    </div>
+    <p class="ba-hint">↔ Drag to compare — Invisalign treatment, 9 months</p>
+
+    <div class="ba-grid-extra">
+      <div class="ba-mini reveal"><span>Whitening — 1 visit</span><div class="tag">Case 02</div></div>
+      <div class="ba-mini reveal"><span>Implants — 3 months</span><div class="tag">Case 03</div></div>
+      <div class="ba-mini reveal"><span>Full Smile Makeover</span><div class="tag">Case 04</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section id="reviews">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Trusted By Patients</span>
+      <h2>What Our Patients Say</h2>
+      <p>Honest feedback from real visits — straight from Google Reviews.</p>
+    </div>
+    <div class="review-grid">
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Painless root canal and the staff explained every step. Best dental experience I've had in years."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">A</div>
+          <div><strong>Aanya Sharma</strong><span>Visited for Root Canal</span></div>
+        </div>
+        <div class="review-source">⭐ Posted on Google Reviews</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"My Invisalign results were even better than I expected. Dr. Demo was patient and clearly explained the whole timeline."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">R</div>
+          <div><strong>Rohan Mehta</strong><span>Visited for Invisalign</span></div>
+        </div>
+        <div class="review-source">⭐ Posted on Google Reviews</div>
+      </div>
+      <div class="review-card reveal">
+        <div class="stars">★★★★★</div>
+        <p>"Got same-day appointment for a sudden toothache. Clean clinic, friendly staff, and zero waiting time."</p>
+        <div class="reviewer">
+          <div class="reviewer-avatar">P</div>
+          <div><strong>Priya Nair</strong><span>Visited for Emergency Care</span></div>
+        </div>
+        <div class="review-source">⭐ Posted on Google Reviews</div>
+      </div>
+    </div>
+    <div class="rating-banner reveal">
+      <span class="big">4.9</span>
+      <div class="stars" style="margin:0;">★★★★★</div>
+      <span style="color:var(--gray);font-size:.92rem;">based on 300+ Google Reviews</span>
+    </div>
+  </div>
+</section>
+
+<!-- MEET THE DENTIST -->
+<section id="doctor" class="alt">
+  <div class="wrap doctor-grid">
+    <div class="doctor-photo reveal">
+      <span class="initials">DD</span>
+    </div>
+    <div class="doctor-text reveal">
+      <span class="eyebrow">Meet The Dentist</span>
+      <h2>Dr. Demo</h2>
+      <span class="doctor-role">BDS, MDS (Oral &amp; Maxillofacial Surgery)</span>
+      <p>With over 12 years of clinical experience, Dr. Demo has helped thousands of patients regain confidence in their smile — from routine care to complex restorative work.</p>
+      <p>Known for a calm chairside manner and clear communication, Dr. Demo takes time to explain every treatment option so patients always know what to expect.</p>
+      <div class="doctor-creds">
+        <div class="cred-pill">🎓 MDS, Oral Surgery</div>
+        <div class="cred-pill">🏆 12+ Years Experience</div>
+        <div class="cred-pill">👥 5,000+ Patients Treated</div>
+        <div class="cred-pill">🦷 Invisalign Certified</div>
+      </div>
+      <a href="#booking" class="btn btn-dark">Book a Consultation</a>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section id="booking">
+  <div class="wrap">
+    <div class="booking reveal">
+      <span class="eyebrow" style="color:var(--gold);">Online Booking</span>
+      <h2>Ready For Your Best Smile?</h2>
+      <p>Choose the option that works best for you. Our team usually responds within the hour.</p>
+      <div class="booking-actions">
+        <a href="#bookingForm" class="btn btn-primary">Book Appointment</a>
+        <a href="tel:+919009570770" class="btn btn-outline">Call Now</a>
+        <a href="#bookingForm" class="btn btn-outline">Request Consultation</a>
+      </div>
+    </div>
+
+    <form class="form-card reveal" id="bookingForm">
+      <h3>Request Your Appointment</h3>
+      <p class="sub">Fill in your details and we'll confirm your slot by phone or email.</p>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fname">Full Name</label>
+          <input type="text" id="fname" placeholder="e.g. Aarav Patel" required>
+        </div>
+        <div class="form-field">
+          <label for="fphone">Phone Number</label>
+          <input type="tel" id="fphone" placeholder="+91 90095 70770" required>
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field">
+          <label for="fservice">Treatment Needed</label>
+          <select id="fservice">
+            <option>Teeth Cleaning</option>
+            <option>Dental Implants</option>
+            <option>Root Canal</option>
+            <option>Invisalign</option>
+            <option>Teeth Whitening</option>
+            <option>Not sure — General Consultation</option>
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="fdate">Preferred Date</label>
+          <input type="date" id="fdate">
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-field full">
+          <label for="fnote">Anything we should know? (optional)</label>
+          <textarea id="fnote" rows="3" placeholder="e.g. tooth pain, follow-up visit, etc."></textarea>
+        </div>
+      </div>
+      <button type="submit" class="btn btn-primary">Confirm Appointment Request</button>
+    </form>
+  </div>
+</section>
+
+<!-- LOCATION -->
+<section id="location" class="alt">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <span class="eyebrow">Visit Us</span>
+      <h2>Location &amp; Contact</h2>
+      <p>Walk in, call ahead, or book online — we're easy to find and easier to talk to.</p>
+    </div>
+    <div class="location-grid">
+      <div class="map-frame reveal">
+        <iframe
+          src="https://www.google.com/maps?q=dental+clinic&output=embed"
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Clinic location map">
+        </iframe>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 6-9 13-9 13S3 16 3 10a9 9 0 1 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+          </div>
+          <div>
+            <h4>Clinic Address</h4>
+            <p>123 MG Road, Near City Centre, Your City — 000000</p>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.68 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.32 1.85.55 2.81.68A2 2 0 0 1 22 16.92z"/></svg>
+          </div>
+          <div>
+            <h4>Phone</h4>
+            <a href="tel:+919009570770">+91 90095 70770</a>
+          </div>
+        </div>
+        <div class="contact-row">
+          <div class="contact-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </div>
+          <div>
+            <h4>Email</h4>
+            <a href="mailto:info@drdemodental.com">info@drdemodental.com</a>
+          </div>
+        </div>
+        <div>
+          <h4 style="font-size:1rem;color:var(--teal-900);margin-bottom:10px;">Clinic Hours</h4>
+          <div class="hours-list"><span>Mon – Sat</span><span>9:00 AM – 7:00 PM</span></div>
+          <div class="hours-list"><span>Sunday</span><span>10:00 AM – 2:00 PM</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="wrap">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="brand-mark">DD</div>
+        <strong>Dr. Demo Dental Care</strong>
+      </div>
+      <div class="footer-links">
+        <a href="#services">Services</a>
+        <a href="#results">Results</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#doctor">Meet the Dentist</a>
+        <a href="#location">Location</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 Dr. Demo Dental Care. All rights reserved.</span>
+      <span>123 MG Road, Your City • +91 90095 70770</span>
+    </div>
+  </div>
+</footer>
+
+<!-- MOBILE STICKY BAR -->
+<div class="mobile-bar">
+  <a href="tel:+919009570770" class="btn btn-dark">Call Now</a>
+  <a href="#booking" class="btn btn-primary">Book Appointment</a>
+</div>
+
+<script>
+  // Before/After slider
+  const slider = document.getElementById('baSlider');
+  const afterWrap = document.getElementById('baAfterWrap');
+  const handle = document.getElementById('baHandle');
+  let dragging = false;
+
+  function setPosition(clientX){
+    const rect = slider.getBoundingClientRect();
+    let pct = ((clientX - rect.left) / rect.width) * 100;
+    pct = Math.max(0, Math.min(100, pct));
+    afterWrap.style.width = pct + '%';
+    handle.style.left = pct + '%';
+  }
+
+  slider.addEventListener('mousedown', e => { dragging = true; setPosition(e.clientX); });
+  window.addEventListener('mousemove', e => { if(dragging) setPosition(e.clientX); });
+  window.addEventListener('mouseup', () => dragging = false);
+
+  slider.addEventListener('touchstart', e => { dragging = true; setPosition(e.touches[0].clientX); }, {passive:true});
+  slider.addEventListener('touchmove', e => { if(dragging) setPosition(e.touches[0].clientX); }, {passive:true});
+  slider.addEventListener('touchend', () => dragging = false);
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('in');
+        obs.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.12});
+  revealEls.forEach(el => obs.observe(el));
+
+  // Booking form (demo — replace with real backend / formspree / EmailJS)
+  document.getElementById('bookingForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    alert('Thank you! Your appointment request has been received. Our team will call you shortly to confirm your slot.');
+    this.reset();
+  });
+</script>
+
+</body>
+</html>
